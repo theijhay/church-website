@@ -28,7 +28,7 @@ export const site = {
     { display: "0803 307 1836", tel: "+2348033071836" },
     { display: "0802 356 1970", tel: "+2348023561970" },
   ],
-  email: "mercifulsteohen55@gmail.com",
+  email: "mercifulstephen55@gmail.com",
   // TODO: add start times for each activity once confirmed.
   weekly: [
     {
