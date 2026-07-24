@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  /* Deep royal blue — authority, reverence */
+  --color-royal-50: #f2f5fb;
+  --color-royal-100: #e3e9f5;
+  --color-royal-200: #c3d0e8;
+  --color-royal-300: #97acd6;
+  --color-royal-400: #6a84c0;
+  --color-royal-500: #4a63a8;
+  --color-royal-600: #38498c;
+  --color-royal-700: #2d3a72;
+  --color-royal-800: #26305c;
+  --color-royal-900: #1b2244;
+  --color-royal-950: #10152e;
+
+  /* Gold — glory, honour */
+  --color-gold-50: #fbf8eb;
+  --color-gold-100: #f5eecb;
+  --color-gold-200: #ecdc94;
+  --color-gold-300: #e2c65c;
+  --color-gold-400: #d9b13a;
+  --color-gold-500: #c9982a;
+  --color-gold-600: #a97722;
+  --color-gold-700: #87581f;
+  --color-gold-800: #714720;
+  --color-gold-900: #613c20;
+
+  --font-display: var(--font-playfair), "Georgia", serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white text-royal-950 antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
