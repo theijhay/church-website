@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Reveal } from "@/components/Reveal";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -19,17 +20,26 @@ export default function FounderPage() {
             width={715}
             height={715}
             priority
-            className="w-full rounded-3xl object-cover shadow-lg"
+            className="animate-rise w-full rounded-3xl object-cover shadow-lg"
           />
 
           <div>
-            <p className="text-xs font-semibold tracking-[0.35em] text-gold-300 uppercase">
+            <p
+              className="animate-rise text-xs font-semibold tracking-[0.35em] text-gold-300 uppercase"
+              style={{ animationDelay: "0.15s" }}
+            >
               {site.founder.title}
             </p>
-            <h1 className="font-display mt-4 text-4xl font-bold sm:text-5xl">
+            <h1
+              className="font-display animate-rise mt-4 text-4xl font-bold sm:text-5xl"
+              style={{ animationDelay: "0.25s" }}
+            >
               {site.founder.name}
             </h1>
-            <div className="mt-6 space-y-4 leading-relaxed text-royal-100">
+            <div
+              className="animate-rise mt-6 space-y-4 leading-relaxed text-royal-100"
+              style={{ animationDelay: "0.4s" }}
+            >
               <p>
                 {site.founder.name} is the founder and presiding bishop of{" "}
                 {site.name}, known as the {site.tagline}. His life is shaped by
@@ -57,29 +67,33 @@ export default function FounderPage() {
 
       <section className="bg-gold-50">
         <div className="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6">
-          <p className="font-display text-2xl leading-relaxed text-royal-900 italic">
-            “The effectual fervent prayer of a righteous man availeth much.”
-          </p>
-          <p className="mt-4 text-sm font-semibold tracking-[0.25em] text-gold-700 uppercase">
-            James 5:16
-          </p>
+          <Reveal>
+            <p className="font-display text-2xl leading-relaxed text-royal-900 italic">
+              “The effectual fervent prayer of a righteous man availeth much.”
+            </p>
+            <p className="mt-4 text-sm font-semibold tracking-[0.25em] text-gold-700 uppercase">
+              James 5:16
+            </p>
+          </Reveal>
         </div>
       </section>
 
       <section className="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6">
-        <h2 className="font-display text-3xl font-bold text-royal-900">
-          Worship With Us This Week
-        </h2>
-        <p className="mx-auto mt-4 max-w-xl leading-relaxed text-royal-700">
-          Experience the ministry first-hand at the {site.tagline} in{" "}
-          {site.address.city}.
-        </p>
-        <Link
-          href="/contact"
-          className="mt-8 inline-block rounded-full bg-royal-900 px-8 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-royal-700"
-        >
-          Plan Your Visit
-        </Link>
+        <Reveal>
+          <h2 className="font-display text-3xl font-bold text-royal-900">
+            Worship With Us This Week
+          </h2>
+          <p className="mx-auto mt-4 max-w-xl leading-relaxed text-royal-700">
+            Experience the ministry first-hand at the {site.tagline} in{" "}
+            {site.address.city}.
+          </p>
+          <Link
+            href="/contact"
+            className="mt-8 inline-block rounded-full bg-royal-900 px-8 py-3.5 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-royal-700 hover:shadow-md"
+          >
+            Plan Your Visit
+          </Link>
+        </Reveal>
       </section>
     </>
   );

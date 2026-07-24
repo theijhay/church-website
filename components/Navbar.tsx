@@ -64,7 +64,7 @@ export function Navbar() {
       </nav>
 
       {open && (
-        <ul className="border-t border-royal-100 bg-white px-4 py-4 md:hidden">
+        <ul className="animate-rise-fast border-t border-royal-100 bg-white px-4 py-4 md:hidden">
           {links.map((link) => (
             <li key={link.href}>
               <Link

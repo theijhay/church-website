@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Reveal } from "@/components/Reveal";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -32,20 +33,26 @@ export default function AboutPage() {
     <>
       <section className="bg-royal-950 text-white">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-          <p className="text-xs font-semibold tracking-[0.35em] text-gold-300 uppercase">
+          <p className="animate-rise text-xs font-semibold tracking-[0.35em] text-gold-300 uppercase">
             About Us
           </p>
-          <h1 className="font-display mt-4 max-w-3xl text-4xl font-bold sm:text-5xl">
+          <h1
+            className="font-display animate-rise mt-4 max-w-3xl text-4xl font-bold sm:text-5xl"
+            style={{ animationDelay: "0.15s" }}
+          >
             The {site.tagline}
           </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-royal-100">
+          <p
+            className="animate-rise mt-6 max-w-2xl text-lg leading-relaxed text-royal-100"
+            style={{ animationDelay: "0.3s" }}
+          >
             {site.mission}
           </p>
         </div>
       </section>
 
       <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 md:grid-cols-[1.4fr_1fr]">
-        <div>
+        <Reveal>
         <h2 className="font-display text-3xl font-bold text-royal-900">Our Story</h2>
         <div className="mt-6 space-y-4 leading-relaxed text-royal-800">
           <p>
@@ -67,51 +74,56 @@ export default function AboutPage() {
             leave with testimonies.
           </p>
         </div>
-        </div>
-        <Image
-          src={site.founder.photo}
-          alt={site.founder.name}
-          width={715}
-          height={715}
-          className="w-full rounded-3xl object-cover shadow-md"
-        />
+        </Reveal>
+        <Reveal delay={150}>
+          <Image
+            src={site.founder.photo}
+            alt={site.founder.name}
+            width={715}
+            height={715}
+            className="w-full rounded-3xl object-cover shadow-md"
+          />
+        </Reveal>
       </section>
 
       <section className="bg-royal-50">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-          <h2 className="font-display text-center text-3xl font-bold text-royal-900">
-            What We Believe
-          </h2>
+          <Reveal>
+            <h2 className="font-display text-center text-3xl font-bold text-royal-900">
+              What We Believe
+            </h2>
+          </Reveal>
           <div className="mt-12 grid gap-6 sm:grid-cols-2">
-            {beliefs.map((belief) => (
-              <div
-                key={belief.title}
-                className="rounded-2xl border border-royal-100 bg-white p-8 shadow-sm"
-              >
-                <h3 className="font-display text-xl font-semibold text-royal-900">
-                  {belief.title}
-                </h3>
-                <p className="mt-3 leading-relaxed text-royal-700">{belief.text}</p>
-              </div>
+            {beliefs.map((belief, i) => (
+              <Reveal key={belief.title} delay={(i % 2) * 120}>
+                <div className="h-full rounded-2xl border border-royal-100 bg-white p-8 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg">
+                  <h3 className="font-display text-xl font-semibold text-royal-900">
+                    {belief.title}
+                  </h3>
+                  <p className="mt-3 leading-relaxed text-royal-700">{belief.text}</p>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
       <section className="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6">
-        <h2 className="font-display text-3xl font-bold text-royal-900">
-          Come and See
-        </h2>
-        <p className="mx-auto mt-4 max-w-xl leading-relaxed text-royal-700">
-          The best way to know us is to worship with us. Join us this week at
-          the {site.tagline}.
-        </p>
-        <Link
-          href="/contact"
-          className="mt-8 inline-block rounded-full bg-royal-900 px-8 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-royal-700"
-        >
-          Plan Your Visit
-        </Link>
+        <Reveal>
+          <h2 className="font-display text-3xl font-bold text-royal-900">
+            Come and See
+          </h2>
+          <p className="mx-auto mt-4 max-w-xl leading-relaxed text-royal-700">
+            The best way to know us is to worship with us. Join us this week at
+            the {site.tagline}.
+          </p>
+          <Link
+            href="/contact"
+            className="mt-8 inline-block rounded-full bg-royal-900 px-8 py-3.5 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-royal-700 hover:shadow-md"
+          >
+            Plan Your Visit
+          </Link>
+        </Reveal>
       </section>
     </>
   );
